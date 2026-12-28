@@ -1,0 +1,4 @@
+const C='zolo-38',F=['./','app.webmanifest','icon-180.png','img/paper.jpg',...[1,2,3,4].map(n=>`img/tile${n}.jpg`),...['key-coral','umbrella','suit','macaw-soft','blue','palm','hibiscus','iguana','agave','lime','shell'].map(n=>`img/${n}.webp`),...['pencil','riv-display','riv-text','riv-bold','riv-italic'].map(n=>`font/${n}.woff2`)];
+addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});

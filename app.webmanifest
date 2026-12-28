@@ -1,0 +1,1 @@
+{"name": "Zolo Beach Club", "short_name": "Zolo", "start_url": "./", "display": "standalone", "background_color": "#4a4c98", "theme_color": "#4a4c98", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
